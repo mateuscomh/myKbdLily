@@ -49,5 +49,5 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define USB_POLLING_INTERVAL_MS 10
 #define SPLIT_WPM_ENABLE
 #define TAPPING_TERM 175
-#define TAPPING_TERM_PER_KEY
+//#define TAPPING_TERM_PER_KEY
 //#define TAPPING_FORCE_HOLD

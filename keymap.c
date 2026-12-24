@@ -87,7 +87,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * ,----------------------------------------.                    ,-----------------------------------------.
      * |  F1  |  F2  |  F3  |  F4  |  F5  |  F6  |                    |  F7  |  F8  |  F9  | F10  | F11  | F12  |
      * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
-     * | M.ScU |     |  UP  |      | BACK| MB.1 |                    |      |      |      |      | HOME |  PGU |
+     * | M.ScU | PGU |  UP  | PGD  | BACK| MB.1 |                    |      |      |      |      | HOME |  PGU |
      * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
      * | M.ScD | LFT | DWN | RGT | FWRD | MB.2  |-------.    ,-------| LFT  | DOWN |  UP  | RGT  |  END |  PGD |
      * |------+------+------+------+------+------| ENTER |    |   |/  |------+------+------+------+------+------|
@@ -99,7 +99,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      */
     [_LOWER] = LAYOUT(
         KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,                        KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,
-        MS_WHLU, _______, KC_UP,   _______, KC_WBAK, MS_BTN1,                      _______, _______, _______, _______, KC_HOME, KC_PGUP,
+        MS_WHLU, KC_PGUP, KC_UP,   KC_PGDN, KC_WBAK, MS_BTN1,                      _______, _______, _______, _______, KC_HOME, KC_PGUP,
         MS_WHLD, KC_LEFT, KC_DOWN, KC_RGHT, KC_WFWD, MS_BTN2,                      KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, KC_END, KC_PGDN,
         _______, MS_LEFT, MS_DOWN, MS_UP, MS_RGHT, MS_BTN3, KC_ENT,    KC_BSLS,  _______, _______, _______, _______, KC_BSLS, KC_PIPE,
                                  KC_BSPC, _______, _______, _______,   _______,  _______, _______, _______
@@ -110,20 +110,20 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
      * |   `  | MUTE |      |      |      |      |                    |  M.L |  M.D |  M.U |  M.R | MB.1 | PGUP |
      * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
-     * |  F1  |  F2  |  F3  |  F4  |  F5  |  F6  |-------.    ,-------| Left | Down |  Up  |Right | MB.2 | PGDW |
+     * |      |      |      |      |      |      |-------.    ,-------| Left | Down |  Up  |Right | MB.2 | PGDW |
      * |------+------+------+------+------+------|   \   |    |   /   |------+------+------+------+------+------|
-     * | LOWER|  F8  |  F9  | F10  | F11  | F12  |-------|    |-------|   +  |   -  |   *  |   /  |   =  |  END |
+     * | LOWER|      |      |      |      |      |-------|    |-------|   +  |   -  |   *  |   /  |   =  |  END |
      * `-----------------------------------------/       /     \      \-----------------------------------------'
      *                   | LAlt | LGUI |LOWER | /Space  /       \Backs \  |RAISE | RCTL | PSCR |
      *                   |      |      |      |/       /         \      \ |      |      |      |
      *                   `----------------------------'           '------''--------------------'
      */
     [_RAISE] = LAYOUT(
-        KC_CAPS, _______, _______, _______, _______, _______,                      KC_MPRV, KC_MPLY, KC_MNXT, KC_VOLD, KC_VOLU, KC_HOME,
+        KC_CAPS, _______, _______, _______, _______, _______,                         KC_MPRV, KC_MPLY, KC_MNXT, KC_VOLD, KC_VOLU, KC_HOME,
         KC_GRV,  KC_MUTE, _______, _______, _______, _______,                         MS_LEFT, MS_DOWN, MS_UP, MS_RGHT, MS_BTN1, KC_PGUP,
-        KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,                        KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, MS_BTN2, KC_PGDN,
-        MO(_LOWER),KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  KC_BSLS,   KC_SLSH,  KC_PLUS, KC_MINS, KC_PAST, KC_PSLS, KC_PEQL, KC_END,
-                                 _______, _______, _______, _______,   _______,  _______, KC_RCTL, KC_PSCR
+        _______,  _______, _______, _______, _______, _______,                        KC_LEFT, KC_DOWN, KC_UP, KC_RGHT, MS_BTN2, KC_PGDN,
+        MO(_LOWER), _______, _______, _______, _______, _______,  KC_BSLS,   KC_SLSH,  KC_PLUS, KC_MINS, KC_PAST, KC_PSLS, KC_PEQL, KC_END,
+                                 _______, _______, _______, _______,        _______,  _______, KC_RCTL, KC_PSCR
     ),
     /* ADJUST
      * ,-----------------------------------------.                    ,-----------------------------------------.
@@ -141,7 +141,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      */
     [_ADJUST] = LAYOUT(
         XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                      XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
-        KC_CAPS, XXXXXXX, MS_UP, MS_BTN1, XXXXXXX, XXXXXXX,                      XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+        CAPS_HOLD, XXXXXXX, MS_UP, MS_BTN1, XXXXXXX, XXXXXXX,                      XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
         XXXXXXX, MS_LEFT, MS_DOWN, MS_RGHT, XXXXXXX, XXXXXXX,                      MS_LEFT, MS_DOWN, MS_UP, MS_RGHT, MS_BTN1, MS_BTN2,
         XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN2, XXXXXXX, XXXXXXX, XXXXXXX,   XXXXXXX,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
                                  _______, _______, _______, _______,   _______,  _______, _______, _______
